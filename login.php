@@ -48,7 +48,7 @@ if (isset($_COOKIE["usuario"])) {
                 <input type="checkbox" id="recordar" name="recordar" <?php if ($usuarioRecordado !== "") {
             echo "checked";
         } ?>>
-            </div>
+                </div>
             <button type="submit">Enviar</button>
         </form>
     </body>
