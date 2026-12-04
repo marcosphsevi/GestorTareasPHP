@@ -87,3 +87,14 @@ textarea, input[type="text"] {
     display: flex;
     gap: 6px;
 }
+
+.form-sesion {
+    text-align: right;
+    margin-bottom: 12px;
+}
+.btn-cerrar {
+    background: #6b7280;
+}
+.btn-cerrar:hover {
+    background: #4b5563;
+}
