@@ -23,8 +23,8 @@ if ($tarea === null) {
 
 // Guardar los cambios
 if (isset($_POST['guardar'])) {
-    $asignado    = trim($_POST['asignado'] ?? '');
-    $titulo      = trim($_POST['titulo'] ?? '');
+    $asignado = trim($_POST['asignado'] ?? '');
+    $titulo = trim($_POST['titulo'] ?? '');
     $descripcion = trim($_POST['descripcion'] ?? '');
 
     if ($asignado !== '' && $titulo !== '' && $descripcion !== '') {
