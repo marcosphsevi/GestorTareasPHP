@@ -1,7 +1,11 @@
 <?php
 require_once "modelo/Tarea.php";
 require_once "modelo/PDO/PDOImpl/PDOTareaImpl.php";
-//session_start();
+session_start();
+if (!isset($_SESSION["usuario"])) {
+    header("Location: login.php");
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pdo = new PDOTareaImpl();

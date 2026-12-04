@@ -61,7 +61,7 @@ class PDOTareaImpl implements PDOTarea {
     public function readAll(): array {
         try {
             $pdo = Conexion::conectar();
-            $sql = "SELECT id, asignado, titulo, descripcion, fecha_creacion FROM tareas";
+           $sql = "SELECT id, asignado, titulo, descripcion, fecha_creacion FROM tareas ORDER BY id ASC";
             $stmt = $pdo->prepare($sql);
             $stmt->execute();
 

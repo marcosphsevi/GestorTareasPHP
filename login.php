@@ -1,11 +1,6 @@
 <?php
 session_start();
 
-if (isset($_SESSION["usuario"])) {
-    //Nos envia directamente a la pagina de privado si ya ha iniciado
-    header("Location: lista_tareas.php");
-    exit;
-}
 
 //Si existe la cookie rellena los datos automaticamente
 $usuarioRecordado = "";
@@ -23,7 +18,7 @@ if (isset($_COOKIE["usuario"])) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/EstiloLogin.css">
     </head>
-    <body class="<?php echo $tema; ?>">
+    <body>
         <h2>Inicio de Sesion</h2>
         <?php
         //Si hay error nos trae aqui

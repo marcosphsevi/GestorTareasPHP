@@ -9,9 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = htmlspecialchars(trim($_POST['contrasenya']));
 
     if ($usuario === "admin" && $password === "admin") {
-
-        // Cambiamos el id de la sesion al hacer login por seguridad
-        // Guardamos los datos del usuario en la sesion
+                session_regenerate_id(true);
         $_SESSION["usuario"] = $usuario;
 
         //Si se marca recordar usuario se crea la Cookie
@@ -35,3 +33,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     header("Location: login.php");
     exit;
 }
+    exit;

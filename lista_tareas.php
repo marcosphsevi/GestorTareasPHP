@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (!isset($_SESSION["usuario"])) {
+    header("Location: login.php");
+    exit;
+}
 require_once "modelo/Tarea.php";
 require_once "modelo/PDO/PDOImpl/PDOTareaImpl.php";
 require_once "controlador/CreacionTablas.php";

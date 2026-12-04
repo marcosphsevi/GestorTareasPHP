@@ -1,6 +1,11 @@
 <?php
 require_once 'modelo/Tarea.php';
+require_once 'modelo/PDO/PDOImpl/PDOTareaImpl.php';
 session_start();
+if (!isset($_SESSION["usuario"])) {
+    header("Location: login.php");
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: lista_tareas.php');
@@ -8,17 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $id    = (int) ($_POST['id'] ?? 0);
-$tarea = null;
-$indice = null;
-
-// Buscar la tarea en la sesión
-foreach ($_SESSION['tareas'] ?? [] as $i => $t) {
-    if ($t->getId() === $id) {
-        $tarea  = $t;
-        $indice = $i;
-        break;
-    }
-}
+$pdo   = new PDOTareaImpl();
+$tarea = $pdo->read($id);
 
 if ($tarea === null) {
     header('Location: lista_tareas.php');
@@ -35,7 +31,7 @@ if (isset($_POST['guardar'])) {
         $tarea->setAsignado($asignado);
         $tarea->setTitulo($titulo);
         $tarea->setDescripcion($descripcion);
-        $_SESSION['tareas'][$indice] = $tarea;
+        $pdo->update($id, $tarea);
     }
 
     header('Location: lista_tareas.php');
