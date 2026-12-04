@@ -1,5 +1,5 @@
 <?php
-require 'modelo/Tarea.php';
+require_once 'modelo/Tarea.php';
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

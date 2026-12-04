@@ -1,12 +1,13 @@
 <?php
 
-require "modelo/PDO/PDOTarea.php";
-require "config/conexion.php";
+require_once "modelo/Tarea.php";
+require_once "modelo/PDO/PDOTarea.php";
+require_once "config/conexion.php";
 
 class PDOTareaImpl implements PDOTarea {
 
     #[\Override]
-    public function create(\Tarea $object) {
+    public function create(\tareaPOJO $object) {
         try {
             $pdo = Conexion::conectar();
             $sql = "INSERT INTO tareas (asignado, titulo, descripcion, fecha_creacion) VALUES (:asignado, :titulo, :descripcion, :fecha_creacion)";
@@ -35,7 +36,7 @@ class PDOTareaImpl implements PDOTarea {
     }
 
     #[\Override]
-    public function read(int $id): \Tarea {
+    public function read(int $id): ?\tareaPOJO {
         try{    
             $pdo = Conexion::conectar();
             $sql = "SELECT id, asignado, titulo, descripcion, fecha_creacion FROM tareas WHERE id = :id";
@@ -48,7 +49,7 @@ class PDOTareaImpl implements PDOTarea {
                 return null;
             }
             
-            $tarea = new \Tarea($fila['asignado'], $fila['titulo'], $fila['descripcion'], new DateTime($fila['fecha_creacion']));
+            $tarea = new \tareaPOJO($fila['asignado'], $fila['titulo'], $fila['descripcion'], new DateTime($fila['fecha_creacion']));
             $tarea->setId((int)$fila["id"]);
             return $tarea;
         }catch (PDOException $e){
@@ -67,7 +68,7 @@ class PDOTareaImpl implements PDOTarea {
             $tareas = [];
 
             while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $tarea = new \Tarea($fila['asignado'], $fila['titulo'], $fila['descripcion'], new DateTime($fila['fecha_creacion']));
+                $tarea = new \tareaPOJO($fila['asignado'], $fila['titulo'], $fila['descripcion'], new DateTime($fila['fecha_creacion']));
                 $tarea->setId((int) $fila['id']);
                 $tareas[] = $tarea;
             }
@@ -79,7 +80,7 @@ class PDOTareaImpl implements PDOTarea {
     }
 
     #[\Override]
-    public function update(int $id, \Tarea $object) {
+    public function update(int $id, \tareaPOJO $object) {
         try {
             $pdo = Conexion::conectar();
             $sql = "UPDATE tareas SET asignado = :asignado, titulo = :titulo, descripcion = :descripcion WHERE id = :id";

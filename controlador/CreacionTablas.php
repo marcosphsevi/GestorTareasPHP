@@ -1,7 +1,9 @@
 <?php
 
+require_once "config/conexion.php";
+
 class CreacionTablas {
-    function iniciarTablas() {
+    public static function iniciarTablas() {
         try {
             $pdo = Conexion::conectar();
             $sql = "CREATE TABLE IF NOT EXISTS tareas(

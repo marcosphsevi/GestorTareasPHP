@@ -1,7 +1,9 @@
 <?php
-require 'modelo/Tarea.php';
-require "modelo/PDO/PDOImpl/PDOTareaImpl.php";
-//session_start();
+require_once "modelo/Tarea.php";
+require_once "modelo/PDO/PDOImpl/PDOTareaImpl.php";
+require_once "controlador/CreacionTablas.php";
+
+CreacionTablas::iniciarTablas();
 $pdo = new PDOTareaImpl();
 $tareas = $pdo->readAll();
 ?>

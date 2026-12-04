@@ -1,6 +1,6 @@
 <?php
-require "modelo/Tarea.php";
-require "modelo/PDO/PDOImpl/PDOTareaImpl.php";
+require_once "modelo/Tarea.php";
+require_once "modelo/PDO/PDOImpl/PDOTareaImpl.php";
 //session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $descripcion = trim($_POST['descripcion'] ?? '');
 
     if ($asignado !== '' && $titulo !== '' && $descripcion !== '') {
-        $tarea = new Tarea($asignado, $titulo, $descripcion, new DateTime());
+        $tarea = new tareaPOJO($asignado, $titulo, $descripcion, new DateTime());
         $pdo->create($tarea);
     }
 }
