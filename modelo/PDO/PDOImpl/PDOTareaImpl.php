@@ -77,6 +77,17 @@ class PDOTareaImpl implements PDOTarea {
 
     #[\Override]
     public function update(int $id, \Tarea $object) {
-        
+        try {
+            $pdo = Conexion::conectar();
+            $sql = "UPDATE tareas SET asignado = :asignado, titulo = :titulo, descripcion = :descripcion WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(":asignado", $object->getAsignado(), PDO::PARAM_STR);
+            $stmt->bindValue(":titulo", $object->getTitulo(), PDO::PARAM_STR);
+            $stmt->bindValue(":descripcion", $object->getDescripcion(), PDO::PARAM_STR);
+            $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+            $stmt->execute();
+        } catch (PDOException $e) {
+            die($e->getMessage());
+        }
     }
 }
