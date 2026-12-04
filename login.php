@@ -21,7 +21,7 @@ if (isset($_COOKIE["usuario"])) {
         <title>Inicio de Sesion</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/EstiloLogin.css">
     </head>
     <body class="<?php echo $tema; ?>">
         <h2>Inicio de Sesion</h2>
