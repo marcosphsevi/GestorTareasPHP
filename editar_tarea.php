@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$id    = (int) ($_POST['id'] ?? 0);
+$id = (int)($_POST['id'] ?? 0);
 $tarea = null;
 $indice = null;
 
