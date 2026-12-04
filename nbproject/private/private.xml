@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/xampp/htdocs/GestorTareas/config/conexion.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/includes/footer.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/includes/header.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/includes/verificar_sesion.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/sql/gestor_tareas.sql</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/lista_tareas.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/login.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/eliminar_tarea.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/nueva_tarea.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/editar_tarea.php</file>
+            <file>file:/C:/xampp/htdocs/GestorTareas/css/estilos.css</file>
+        </group>
+    </open-files>
+</project-private>

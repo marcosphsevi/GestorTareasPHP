@@ -1,0 +1,49 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8eef7;
+}
+
+h2 {
+    text-align: center;
+    color: #1e3c72;
+}
+
+div > label {
+    display: block;
+    margin-top: 12px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+button,
+.boton {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.rojo {
+    background-color: #c0392b;
+}
+
+.error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 8px;
+    border-radius: 5px;
+}
