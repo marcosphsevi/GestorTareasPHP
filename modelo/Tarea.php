@@ -1,6 +1,6 @@
 <?php
 
-class tareaPOJO {
+class Tarea {
     private ?int $id;
     private ?string $asignado;
     private ?string $titulo;

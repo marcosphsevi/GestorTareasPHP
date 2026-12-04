@@ -1,10 +1,10 @@
 <?php
 
 interface PDOTarea {
-    public function create(tareaPOJO $object);
+    public function create(Tarea $object);
     public function delete(int $id); 
-    public function read(int $id): ?tareaPOJO;
+    public function read(int $id): ?Tarea;
     public function readAll (): array;
-    public function update(int $id, \tareaPOJO $object);
+    public function update(int $id, \Tarea $object);
 }
 

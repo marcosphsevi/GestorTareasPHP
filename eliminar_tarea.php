@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['tareas'])) {
 
     $_SESSION['tareas'] = array_values(array_filter(
         $_SESSION['tareas'],
-        fn(tareaPOJO $t) => $t->getId() !== $id
+        fn(Tarea $t) => $t->getId() !== $id
     ));
 }
 header('Location: lista_tareas.php');
