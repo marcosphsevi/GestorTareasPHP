@@ -1,5 +1,8 @@
 <?php
 
+require "modelo/PDO/PDOTarea.php";
+require "config/conexion.php";
+
 class PDOTareaImpl implements PDOTarea {
 
     #[\Override]

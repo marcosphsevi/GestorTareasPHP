@@ -1,8 +1,9 @@
 <?php
 require 'modelo/Tarea.php';
-session_start();
-
-$tareas = $_SESSION['tareas'] ?? [];
+require "modelo/PDO/PDOImpl/PDOTareaImpl.php";
+//session_start();
+$pdo = new PDOTareaImpl();
+$tareas = $pdo->readAll();
 ?>
 
 <!DOCTYPE html>
